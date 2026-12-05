@@ -4,7 +4,6 @@ node_modules/
 generated/
 dist/
 release/
-/outputs/
 .pack-data/
 .pack-preview/
 .tmp/
