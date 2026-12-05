@@ -1,0 +1,24 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../generated/prisma"
+  binaryTargets = ["native"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./landwatch.sqlite"
+}
+
+model Scan {
+  id         String   @id
+  datasetKey String
+  createdAt  DateTime @default(now())
+  result     String
+
+  @@index([datasetKey, createdAt])
+}
+
+model Setting {
+  key   String @id
+  value String
+}

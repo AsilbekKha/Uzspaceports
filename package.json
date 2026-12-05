@@ -1,0 +1,67 @@
+{
+  "name": "landwatch",
+  "productName": "LandWatch",
+  "version": "1.0.2",
+  "description": "Offline construction change review for the New Tashkent pilot",
+  "author": "LandWatch team",
+  "private": true,
+  "type": "module",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "npm run generate && tsc -p tsconfig.node.json && tsc -p tsconfig.web.json && vite build",
+    "start": "electron .",
+    "analyze": "node dist/server/cli.js",
+    "package:win": "npm run build && node dist/server/cli.js preview data/new-tashkent .pack-preview && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "@tanstack/react-query": "^5.90.5",
+    "axios": "^1.12.2",
+    "express": "^5.1.0",
+    "geotiff": "2.1.4-beta.0",
+    "helmet": "^8.1.0",
+    "pngjs": "^7.0.0",
+    "polygon-clipping": "^0.15.7",
+    "proj4": "^2.15.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.5",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.10.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.12",
+    "prisma": "6.19.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  },
+  "build": {
+    "appId": "uz.landwatch.desktop",
+    "artifactName": "LandWatch-Setup-${version}-x64.${ext}",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "generated/prisma/**/*", "package.json"],
+    "asarUnpack": ["generated/prisma/*.node"],
+    "extraResources": [
+      { "from": "data/new-tashkent", "to": "dataset" },
+      { "from": ".pack-preview", "to": "preview" }
+    ],
+    "npmRebuild": false,
+    "win": { "target": "nsis", "icon": "build/icon.ico", "signExecutable": false },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LandWatch",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false
+    }
+  }
+}

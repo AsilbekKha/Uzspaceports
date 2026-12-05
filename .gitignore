@@ -1,0 +1,13 @@
+node_modules/
+.npm-cache/
+.download-cache/
+generated/
+dist/
+release/
+/outputs/
+.pack-data/
+.pack-preview/
+.tmp/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
