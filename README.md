@@ -62,8 +62,8 @@ Prisma is generated with engine binaries for Windows, macOS (Intel and Apple sil
 The [release workflow](.github/workflows/release.yml) builds Windows, macOS, and Linux artifacts on every `v*` tag and publishes them to a GitHub release. Bump `version` in `package.json` first, then tag the same version:
 
 ```bash
-git tag v1.0.2
-git push origin v1.0.2
+git tag v0.0.1
+git push origin v0.0.1
 ```
 
 You can also run the workflow manually from the Actions tab to test packaging; manual runs upload artifacts but do not publish a release.

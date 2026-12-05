@@ -28,7 +28,7 @@ jobs:
               release/*.exe.blockmap
               release/*.yml
           - name: macOS x64 and arm64
-            os: macos-14
+            os: macos-15
             command: npm run package:mac
             artifacts: |
               release/*.dmg

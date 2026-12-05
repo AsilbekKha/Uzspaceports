@@ -2,7 +2,7 @@
   "name": "landwatch",
   "productName": "LandWatch",
   "desktopName": "landwatch.desktop",
-  "version": "1.0.2",
+  "version": "0.0.1",
   "description": "Offline construction change review for the New Tashkent pilot",
   "author": { "name": "LandWatch team", "email": "landwatch@users.noreply.github.com" },
   "private": true,
